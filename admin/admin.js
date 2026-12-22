@@ -1,5 +1,5 @@
 (function () {
-    const API = 'http://localhost:3001';
+    const API = '';
     const page = document.currentScript.dataset.page;
 
     // ================================================================
