@@ -1,0 +1,13 @@
+node_modules/
+.env
+backend/.env
+backend/data/
+*.db
+*.db-shm
+*.db-wal
+admin/uploads/
+.DS_Store
+*.log
+npm-debug.log*
+.vscode/
+.idea/
