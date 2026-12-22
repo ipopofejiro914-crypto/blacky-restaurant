@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard · Blacky Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="dash-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <i class="fas fa-pepper-hot"></i>
+                <span>Blacky Admin</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" data-tab="overview" class="active"><i class="fas fa-chart-line"></i> Overview</a>
+                <a href="#" data-tab="orders"><i class="fas fa-receipt"></i> Orders <span class="badge"
+                        id="pendingBadge">0</span></a>
+                <a href="#" data-tab="menu"><i class="fas fa-utensils"></i> Menu</a>
+                <a href="#" data-tab="reviews"><i class="fas fa-star"></i> Reviews <span class="badge"
+                        id="reviewsBadge">0</span></a>
+                <a href="#" data-tab="subscribers"><i class="fas fa-envelope"></i> Newsletter</a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="admin-info">
+                    <div class="admin-avatar" id="adminAvatar">A</div>
+                    <div>
+                        <strong id="adminName">Admin</strong>
+                        <span id="adminEmail">admin@blacky.com</span>
+                    </div>
+                </div>
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- MAIN -->
+        <main class="main-content">
+            <header class="dash-topbar">
+                <h1 id="pageTitle">Overview</h1>
+                <button class="refresh-btn" id="refreshBtn"><i class="fas fa-rotate"></i> Refresh</button>
+            </header>
+
+            <!-- OVERVIEW -->
+            <section class="tab-panel active" id="tab-overview">
+                <div class="stats-grid">
+                    <div class="stat-card"><i class="fas fa-receipt"></i><span>Total Orders</span><strong
+                            id="statTotalOrders">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-hourglass-half"></i><span>Pending</span><strong
+                            id="statPendingOrders">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-calendar-day"></i><span>Today's Orders</span><strong
+                            id="statTodayOrders">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-naira-sign"></i><span>Today's Revenue</span><strong
+                            id="statTodayRevenue">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-check-circle"></i><span>Delivered</span><strong
+                            id="statDeliveredOrders">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-coins"></i><span>Total Revenue</span><strong
+                            id="statTotalRevenue">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-utensils"></i><span>Menu Items</span><strong
+                            id="statMenuCount">–</strong></div>
+                    <div class="stat-card"><i class="fas fa-envelope"></i><span>Subscribers</span><strong
+                            id="statSubscribers">–</strong></div>
+                </div>
+                <div class="panel-card">
+                    <h2>Recent Orders</h2>
+                    <div id="recentOrders" class="recent-orders">Loading…</div>
+                </div>
+            </section>
+
+            <!-- ORDERS -->
+            <section class="tab-panel" id="tab-orders">
+                <div class="filters-bar">
+                    <input type="text" id="orderSearch" placeholder="Search name, phone or address…">
+                    <select id="orderStatusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="preparing">Preparing</option>
+                        <option value="on_the_way">On the way</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                    <button id="applyOrderFilter" class="primary-btn"><i class="fas fa-filter"></i> Apply</button>
+                </div>
+                <div id="ordersList" class="orders-list">Loading…</div>
+            </section>
+
+            <!-- MENU -->
+            <section class="tab-panel" id="tab-menu">
+                <div class="filters-bar">
+                    <button id="addMenuItemBtn" class="primary-btn"><i class="fas fa-plus"></i> Add Menu Item</button>
+                </div>
+                <div id="menuList" class="menu-admin-grid">Loading…</div>
+            </section>
+
+            <!-- REVIEWS -->
+            <section class="tab-panel" id="tab-reviews">
+                <div id="reviewsList" class="reviews-admin-list">Loading…</div>
+            </section>
+
+            <!-- SUBSCRIBERS -->
+            <section class="tab-panel" id="tab-subscribers">
+                <div id="subscribersList" class="subscribers-list">Loading…</div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MENU ITEM MODAL -->
+    <div class="modal-overlay" id="menuModal">
+        <div class="modal-card">
+            <h2 id="modalTitle">Add Menu Item</h2>
+            <form id="menuForm">
+                <input type="hidden" id="menuId">
+                <div class="field"><label>Name</label><input type="text" id="menuName" required></div>
+                <div class="field"><label>Description</label><textarea id="menuDescription" rows="2"></textarea></div>
+                <div class="field-row">
+                    <div class="field"><label>Price (₦)</label><input type="number" id="menuPrice" required min="0">
+                    </div>
+                    <div class="field"><label>Category</label>
+                        <select id="menuCategory" required>
+                            <option value="rice">Rice</option>
+                            <option value="swallow">Swallow</option>
+                            <option value="grills">Grills</option>
+                            <option value="drinks">Drinks</option>
+                            <option value="sides">Sides</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field"><label>Image URL</label><input type="text" id="menuImage"
+                        placeholder="/admin/IMG_7411.jpeg or https://…">
+                </div>
+                <div class="field"><label><input type="checkbox" id="menuFeatured"> Mark as Bestseller</label></div>
+                <div class="modal-actions">
+                    <button type="button" class="secondary-btn" id="cancelMenuBtn">Cancel</button>
+                    <button type="submit" class="primary-btn">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js" data-page="dashboard"></script>
+</body>
+
+</html>

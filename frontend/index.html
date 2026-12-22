@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Blacky Restaurant · Order Nigerian Food & Drinks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-pepper-hot"></i>
+            <span>Blacky Restaurant</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-basket"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Authentic <span>Naija</span> flavours, delivered hot</h1>
+            <p>From smoky jollof rice to chilled zobo — enjoy the taste of Nigeria at your doorstep in minutes.</p>
+            <button class="cta-btn" id="exploreBtn">Explore Menu <i class="fas fa-arrow-right"></i></button>
+        </div>
+        <div class="hero-image">
+            <img src="IMG_7411.jpeg" alt="Nigerian Jollof Rice">
+        </div>
+    </section>
+
+    <!-- ===== MENU SECTION ===== -->
+    <section class="menu-section" id="menu">
+        <h2 class="section-title">Our <span>Menu</span></h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="rice">Rice</button>
+            <button class="filter-btn" data-filter="swallow">Swallow</button>
+            <button class="filter-btn" data-filter="grills">Grills</button>
+            <button class="filter-btn" data-filter="drinks">Drinks</button>
+        </div>
+        <div class="menu-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <h2>Why <span>Blacky Restaurant</span>?</h2>
+            <p>We bring the richness of Nigerian cuisine straight to your table. Every dish is prepared with fresh,
+                local ingredients and a whole lot of love.</p>
+            <div class="features">
+                <div class="feature">
+                    <i class="fas fa-truck-fast"></i>
+                    <h3>Fast Delivery</h3>
+                    <p>Hot meals delivered within 30 minutes.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Fresh Ingredients</h3>
+                    <p>Sourced daily from local markets.</p>
+                </div>
+                <div class="feature">
+                    <i class="fas fa-star"></i>
+                    <h3>Top Rated</h3>
+                    <p>Loved by thousands of foodies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section class="contact-section" id="contact">
+        <h2>Get in <span>Touch</span></h2>
+        <p>Have a question or a special request? We'd love to hear from you.</p>
+        <div class="contact-info">
+            <div><i class="fas fa-phone"></i> +234 916 727 8691</div>
+            <div><i class="fas fa-envelope"></i> ikpeniese67@gmail.com</div>
+            <div><i class="fas fa-location-dot"></i> Warri, Delta, Nigeria</div>
+        </div>
+    </section>
+
+    <!-- ===== CART OVERLAY & PANEL ===== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-panel" id="cartPanel">
+        <div class="cart-header">
+            <h2>Your Basket</h2>
+            <button class="close-cart" id="closeCartBtn">&times;</button>
+        </div>
+
+        <div class="cart-items" id="cartItems"></div>
+
+        <div class="cart-footer">
+            <div class="cart-line"><span>Subtotal</span><span id="cartSubtotal">₦0.00</span></div>
+            <div class="cart-line"><span>Delivery</span><span id="cartDelivery">₦0.00</span></div>
+            <div class="cart-line co-total"><span>Total</span><span id="cartTotal">₦0.00</span></div>
+            <button class="checkout-btn" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> Checkout
+            </button>
+            <button class="clear-cart-btn" id="clearCartBtn">Clear Basket</button>
+        </div>
+    </div>
+
+    <!-- ===== CHECKOUT MODAL ===== -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-card">
+            <div class="checkout-header">
+                <h2>Checkout</h2>
+                <button class="close-checkout" id="closeCheckoutBtn">&times;</button>
+            </div>
+
+            <div class="checkout-body">
+                <div class="co-section">
+                    <label class="co-label">How do you want your food?</label>
+                    <div class="co-type-toggle">
+                        <button type="button" class="co-type active" data-type="delivery">
+                            <i class="fas fa-motorcycle"></i>
+                            <span>Delivery</span>
+                            <small>To your address</small>
+                        </button>
+                        <button type="button" class="co-type" data-type="pickup">
+                            <i class="fas fa-store"></i>
+                            <span>Pickup</span>
+                            <small>Pick up at restaurant</small>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="co-section">
+                    <label class="co-label">Your details</label>
+                    <div class="co-field">
+                        <input type="text" id="coName" placeholder="Full name" required>
+                    </div>
+                    <div class="co-field">
+                        <input type="tel" id="coPhone" placeholder="Phone number (e.g. 08012345678)" required>
+                    </div>
+                </div>
+
+                <div class="co-section" id="deliveryFields">
+                    <label class="co-label">Delivery address</label>
+                    <div class="co-field">
+                        <textarea id="coAddress" rows="2" placeholder="Street, landmark, area, Warri"></textarea>
+                    </div>
+                    <div class="co-field">
+                        <input type="text" id="coNotes" placeholder="Notes for rider (optional)">
+                    </div>
+                </div>
+
+                <div class="co-section" id="pickupFields" style="display:none;">
+                    <label class="co-label">Pickup details</label>
+                    <div class="co-field">
+                        <select id="coPickupTime">
+                            <option value="ASAP">ASAP (ready in 20–30 mins)</option>
+                            <option value="30min">In 30 minutes</option>
+                            <option value="1hour">In 1 hour</option>
+                            <option value="2hours">In 2 hours</option>
+                        </select>
+                    </div>
+                    <p class="co-pickup-info">
+                        <i class="fas fa-location-dot"></i>
+                        Pickup address: <strong>Warri, Delta, Nigeria</strong>
+                    </p>
+                </div>
+
+                <div class="co-section">
+                    <label class="co-label">Payment method</label>
+                    <div class="co-payment-options">
+                        <label class="co-payment">
+                            <input type="radio" name="payment" value="cash" checked>
+                            <div>
+                                <strong>Cash</strong>
+                                <small>Pay with cash when you receive your order</small>
+                            </div>
+                        </label>
+                        <label class="co-payment">
+                            <input type="radio" name="payment" value="pos">
+                            <div>
+                                <strong>POS / Card on Delivery</strong>
+                                <small>Our rider brings a POS terminal</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-footer">
+                <div class="co-line"><span>Subtotal</span><span id="coSubtotal">₦0.00</span></div>
+                <div class="co-line" id="coDeliveryLine"><span>Delivery</span><span id="coDeliveryFee">₦0.00</span>
+                </div>
+                <div class="co-line co-total"><span>Total</span><span id="coTotal">₦0.00</span></div>
+                <button class="co-place-btn" id="placeOrderBtn">
+                    <i class="fas fa-check-circle"></i> Place Order
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2025 Blacky Restaurant. Made with <i class="fas fa-heart"></i> in Nigeria.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

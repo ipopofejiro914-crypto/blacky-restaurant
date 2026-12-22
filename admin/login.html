@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login · Blacky Restaurant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body class="login-body">
+    <div class="login-card">
+        <div class="login-brand">
+            <i class="fas fa-pepper-hot"></i>
+            <span>Blacky Restaurant</span>
+        </div>
+        <h1>Admin Sign In</h1>
+
+        <form id="loginForm">
+            <div class="field">
+                <label>Email</label>
+                <input type="email" id="email" placeholder="admin@blacky.com" required autocomplete="email">
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span>Sign In</span>
+                <i class="fas fa-arrow-right"></i>
+            </button>
+            <p class="error-msg" id="errorMsg"></p>
+        </form>
+
+    </div>
+
+    <script src="admin.js" data-page="login"></script>
+</body>
+
+</html>
